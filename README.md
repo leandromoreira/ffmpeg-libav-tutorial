@@ -520,7 +520,7 @@ LOG: Frame 6 (type=P, size=34992 bytes) pts 11000 key_frame 0 [DTS 1]
 Remuxing is the act of changing from one format (container) to another, for instance, we can change a [MPEG-4](https://en.wikipedia.org/wiki/MPEG-4_Part_14) video to a [MPEG-TS](https://en.wikipedia.org/wiki/MPEG_transport_stream) one without much pain using FFmpeg:
 
 ```bash
-ffmpeg input.mp4 -c copy output.ts
+ffmpeg -i input.mp4 -c copy output.ts
 ```
 
 It'll demux the mp4 but it won't decode or encode it (`-c copy`) and in the end, it'll mux it into a `mpegts` file. If you don't provide the format `-f` the ffmpeg will try to guess it based on the file's extension.
@@ -538,7 +538,7 @@ The general usage of FFmpeg or the libav follows a pattern/architecture or workf
 ![ffmpeg libav workflow](/img/ffmpeg_libav_workflow.jpeg)
 > This graph is strongly inspired by [Leixiaohua's](http://leixiaohua1020.github.io/#ffmpeg-development-examples) and [Slhck's](https://slhck.info/ffmpeg-encoding-course/#/9) works.
 
-Now let's code an example using libav to provide the same effect as in `ffmpeg input.mp4 -c copy output.ts`.
+Now let's code an example using libav to provide the same effect as in `ffmpeg -i input.mp4 -c copy output.ts`.
 
 We're going to read from an input (`input_format_context`) and change it to another output (`output_format_context`).
 
@@ -658,7 +658,7 @@ To finalize we need to write the stream trailer to an output media file with [av
 av_write_trailer(output_format_context);
 ```
 
-Now we're ready to test it and the first test will be a format (video container) conversion from a MP4 to a MPEG-TS video file. We're basically making the command line `ffmpeg input.mp4 -c copy output.ts` with libav.
+Now we're ready to test it and the first test will be a format (video container) conversion from a MP4 to a MPEG-TS video file. We're basically making the command line `ffmpeg -i input.mp4 -c copy output.ts` with libav.
 
 ```bash
 make run_remuxing_ts
